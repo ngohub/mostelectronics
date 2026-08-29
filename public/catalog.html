@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>كتالوج المكونات والقطع الإلكترونية وقائمة الأسعار | Most Electronics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- html2pdf Library for Instant 1-Click PDF Generation & Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    /* Fixed Top Action Bar */
+    .catalog-action-bar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: #0f172a;
+      color: white;
+      padding: 14px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .catalog-action-bar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .action-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-download-pdf {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-download-pdf:hover {
+      background: #b91c1c;
+      transform: translateY(-2px);
+    }
+
+    .btn-print-action {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-print-action:hover {
+      background: #059669;
+    }
+
+    .btn-back-home {
+      background: #334155;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-back-home:hover {
+      background: #475569;
+    }
+
+    /* Main Printable Sheet */
+    .catalog-container {
+      max-width: 1000px;
+      margin: 30px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 25px;
+      margin-bottom: 30px;
+    }
+
+    .catalog-title h1 {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--primary-color);
+      line-height: 1.2;
+    }
+
+    .catalog-meta-box {
+      text-align: left;
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.7;
+    }
+
+    .catalog-category-block {
+      margin-bottom: 35px;
+      page-break-inside: avoid;
+    }
+
+    .catalog-category-title {
+      background: #930031;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .catalog-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    .catalog-table th {
+      background: #f8fafc;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #475569;
+      border-bottom: 2px solid #e2e8f0;
+      text-align: right;
+    }
+
+    .catalog-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #edf2f7;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .catalog-table tr:nth-child(even) {
+      background-color: #fafbfc;
+    }
+
+    .catalog-thumb {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .catalog-price-badge {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--primary-color);
+      white-space: nowrap;
+    }
+
+    .catalog-sku {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 11px;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #475569;
+    }
+
+    .catalog-footer-banner {
+      background: #f8fafc;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    /* Loading Overlay */
+    .pdf-loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+    }
+
+    .pdf-loading-overlay.active {
+      display: flex;
+    }
+
+    /* Print / PDF Page Rules */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      .no-print, .catalog-action-bar, .site-footer {
+        display: none !important;
+      }
+
+      .catalog-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .catalog-category-block {
+        page-break-inside: auto;
+      }
+
+      .catalog-category-title {
+        background: #930031 !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .catalog-table tr {
+        page-break-inside: avoid;
+      }
+
+      .catalog-price-badge {
+        color: #930031 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PDF Generating Loading Spinner -->
+  <div class="pdf-loading-overlay" id="pdf-loader">
+    <i class="fas fa-file-pdf fa-4x" style="color:#ef4444; margin-bottom:20px; animation: pulse 1.5s infinite;"></i>
+    <h2 style="font-size:22px; font-weight:800; margin-bottom:8px;">جاري إنشاء وتجهيز ملف الكتالوج PDF...</h2>
+    <p style="color:#cbd5e1; font-size:14px;">يتم تنسيق كافة الأصناف والأسعار، وسيبدأ التنزيل تلقائياً خلال لحظات.</p>
+  </div>
+
+  <!-- Top Action Bar (Controls & Download Triggers) -->
+  <div class="catalog-action-bar no-print">
+    <div class="container">
+      <div style="display:flex; align-items:center; gap:12px;">
+        <i class="fas fa-file-pdf fa-2x" style="color:#f87171;"></i>
+        <div>
+          <strong style="font-size:16px;">كتالوج المنتجات والأسعار الرسمية</strong>
+          <span style="font-size:12px; color:#94a3b8; display:block;">محدث لحظياً وفق أحدث أسعار المتجر والمخزون</span>
+        </div>
+      </div>
+
+      <div class="action-controls">
+        <!-- Filter Category -->
+        <select id="catalog-filter-select" onchange="filterCatalog(this.value)" style="padding:10px 14px; border-radius:8px; font-family:inherit; font-weight:700; font-size:13px; border:1px solid #334155; background:#1e293b; color:#fff; cursor:pointer;">
+          <option value="all">📁 جميع الأقسام (الكتالوج الكامل)</option>
+        </select>
+
+        <!-- Direct Instant PDF Download -->
+        <button type="button" class="btn-download-pdf" onclick="downloadCatalogPDF(event)">
+          <i class="fas fa-file-download"></i> تنزيل ملف PDF مباشر
+        </button>
+
+        <!-- Native Print / Save Option -->
+        <button type="button" class="btn-print-action" onclick="printCatalog(event)">
+          <i class="fas fa-print"></i> طباعة A4
+        </button>
+
+        <a href="/" class="btn-back-home">
+          <i class="fas fa-store"></i> المتجر
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable / Exportable Document Root -->
+  <div class="catalog-container" id="printable-catalog">
+    
+    <!-- Official Header -->
+    <header class="catalog-header">
+      <div style="display:flex; align-items:center; gap:15px;">
+        <div class="logo-badge" style="width:55px; height:55px; font-size:26px; background:#930031; color:white; border-radius:12px; display:flex; align-items:center; justify-content:center;">
+          <i class="fas fa-microchip"></i>
+        </div>
+        <div class="catalog-title">
+          <h1>MOST ELECTRONICS</h1>
+          <p style="font-size:14px; color:#64748b; font-weight:600;">متجر المكونات والقطع الإلكترونية وبوردات التطوير</p>
+          <div style="font-size:12px; color:#930031; font-weight:700; margin-top:2px;">
+            <i class="fas fa-truck-fast"></i> شحن سريع ودفع عند الاستلام لجميع محافظات مصر
+          </div>
+        </div>
+      </div>
+
+      <div class="catalog-meta-box">
+        <div><strong>تاريخ التحديث:</strong> <span id="catalog-date">...</span></div>
+        <div><strong>الهاتف والواتساب:</strong> 01000000000</div>
+        <div><strong>الموقع الرسمي:</strong> mostelectronic.com</div>
+        <div><strong>العملة:</strong> الجنيه المصري (ج.م)</div>
+      </div>
+    </header>
+
+    <!-- Catalog Content -->
+    <div id="catalog-content">
+      <div style="text-align:center; padding:50px;">
+        <i class="fas fa-spinner fa-spin fa-2x" style="color:var(--primary-color);"></i>
+        <p style="margin-top:10px; font-weight:700;">جاري إعداد الكتالوج وتحديث الأسعار...</p>
+      </div>
+    </div>
+
+    <!-- Official Footer Banner -->
+    <div class="catalog-footer-banner">
+      <h4 style="font-size:15px; font-weight:800; color:#930031; margin-bottom:6px;">
+        <i class="fas fa-shopping-bag"></i> كيفية الطلب والشراء:
+      </h4>
+      <p style="color:#475569;">
+        يمكنك الطلب مباشرة من خلال متجرنا الإلكتروني <strong>mostelectronic.com</strong> مع اختيار محافظتك لحساب تكلفة الشحن تلقائياً، أو التواصل المباشر عبر الهاتف والواتساب على <strong>01000000000</strong>.
+      </p>
+      <div style="font-size:11px; color:#94a3b8; margin-top:10px;">
+        جميع الحقوق محفوظة © 2026 Most Electronics Store. الأسعار خاضعة للتحديث الدوري والمباشر.
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let catalogCategories = [];
+    let catalogProducts = [];
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.getElementById('catalog-date').textContent = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      await loadCatalogData();
+    });
+
+    async function loadCatalogData() {
+      try {
+        const [catsRes, prodsRes] = await Promise.all([
+          fetch('/api/categories'),
+          fetch('/api/products?active_only=true')
+        ]);
+
+        catalogCategories = await catsRes.json();
+        catalogProducts = await prodsRes.json();
+
+        populateCategoryDropdown();
+        renderCatalog('all');
+      } catch (err) {
+        console.error('Catalog load error:', err);
+        document.getElementById('catalog-content').innerHTML = '<div style="color:red; text-align:center; padding:30px;">حدث خطأ أثناء تحميل بيانات الكتالوج من السيرفر.</div>';
+      }
+    }
+
+    function populateCategoryDropdown() {
+      const select = document.getElementById('catalog-filter-select');
+      if (!select) return;
+
+      select.innerHTML = '<option value="all">📁 جميع الأقسام (الكتالوج الكامل)</option>';
+
+      catalogCategories.forEach(c => {
+        const prodsCount = catalogProducts.filter(p => p.category_id === c.id).length;
+        const opt = document.createElement('option');
+        opt.value = c.slug;
+        opt.textContent = `📁 ${c.name_ar} (${prodsCount} صنف)`;
+        select.appendChild(opt);
+      });
+    }
+
+    function filterCatalog(categorySlug) {
+      currentFilter = categorySlug;
+      renderCatalog(categorySlug);
+    }
+
+    function renderCatalog(filterSlug = 'all') {
+      const container = document.getElementById('catalog-content');
+      if (!container) return;
+
+      let filteredCats = catalogCategories;
+      if (filterSlug !== 'all') {
+        filteredCats = catalogCategories.filter(c => c.slug === filterSlug);
+      }
+
+      if (filteredCats.length === 0) {
+        container.innerHTML = '<div style="text-align:center; padding:30px; color:#64748b;">لا توجد منتجات مسجلة في هذا القسم.</div>';
+        return;
+      }
+
+      let html = '';
+
+      filteredCats.forEach(cat => {
+        const prods = catalogProducts.filter(p => p.category_id === cat.id);
+        if (prods.length === 0) return;
+
+        html += `
+          <div class="catalog-category-block">
+            <div class="catalog-category-title">
+              <i class="${cat.icon || 'fas fa-microchip'}"></i>
+              <span>${cat.name_ar}</span>
+              <small style="margin-right:auto; font-size:12px; font-weight:normal;">(${prods.length} أصناف)</small>
+            </div>
+
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th style="width:60px; text-align:center;">الصورة</th>
+                  <th style="width:110px;">كود الصنف</th>
+                  <th>اسم وتفاصيل القطعة الإلكترونية</th>
+                  <th style="width:100px; text-align:center;">حالة المخزون</th>
+                  <th style="width:110px; text-align:left;">سعر البيع</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${prods.map(p => {
+                  const isLow = p.stock_quantity > 0 && p.stock_quantity <= 3;
+                  const isOut = p.stock_quantity <= 0;
+
+                  let stockBadge = '<span style="color:#059669; font-weight:700; font-size:12px;">✅ متوفر</span>';
+                  if (isOut) {
+                    stockBadge = '<span style="color:#94a3b8; font-weight:700; font-size:12px;">❌ نفد حالياً</span>';
+                  } else if (isLow) {
+                    stockBadge = `<span style="color:#dc2626; font-weight:800; font-size:12px;">⚠️ متبقي ${p.stock_quantity} فقط</span>`;
+                  }
+
+                  return `
+                    <tr>
+                      <td style="text-align:center;">
+                        <img src="${p.image_url}" alt="${p.name_ar}" class="catalog-thumb" onerror="this.src='/images/default-component.svg'">
+                      </td>
+                      <td>
+                        <span class="catalog-sku">${p.sku}</span>
+                      </td>
+                      <td>
+                        <strong style="font-size:14px; color:#0f172a; display:block; margin-bottom:2px;">${p.name_ar}</strong>
+                        <div style="font-size:11px; color:#64748b; margin-bottom:3px;">${p.name}</div>
+                        <div style="font-size:12px; color:#475569; line-height:1.4;">${p.description || 'مكون إلكتروني عالي الجودة متوافق مع كافة المشاريع.'}</div>
+                      </td>
+                      <td style="text-align:center;">
+                        ${stockBadge}
+                      </td>
+                      <td style="text-align:left;">
+                        <div class="catalog-price-badge">${p.selling_price.toFixed(2)} <small style="font-size:11px;">ج.م</small></div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html || '<div style="text-align:center; padding:30px;">لا توجد منتجات مسجلة في هذا القسم.</div>';
+    }
+
+    // Direct Instant PDF Download
+    function downloadCatalogPDF(e) {
+      if (e) e.preventDefault();
+
+      const element = document.getElementById('printable-catalog');
+      const loader = document.getElementById('pdf-loader');
+      if (loader) loader.classList.add('active');
+
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: `Most_Electronics_Catalog_${new Date().toISOString().slice(0,10)}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, letterRendering: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+      };
+
+      // Execute html2pdf
+      html2pdf().set(opt).from(element).save()
+        .then(() => {
+          if (loader) loader.classList.remove('active');
+        })
+        .catch(err => {
+          console.error('PDF Generation error:', err);
+          if (loader) loader.classList.remove('active');
+          // Fallback to native print
+          window.print();
+        });
+    }
+
+    // Native Browser Print
+    function printCatalog(e) {
+      if (e) e.preventDefault();
+      window.print();
+    }
+  </script>
+</body>
+</html>

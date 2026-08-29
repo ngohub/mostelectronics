@@ -1,0 +1,621 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password_hash": "$2a$10$PW.QqbC1UooVU8FHbQ5TkOQ70h0O8J3CC0IaUelHUbOJN7E1GCEHq",
+      "role": "admin",
+      "created_at": "2026-08-29T17:35:51.668Z"
+    }
+  ],
+  "settings": {
+    "default_margin_percent": "20",
+    "low_stock_threshold": "3",
+    "store_name": "إلكترونيات مصر | Most Electronics Store",
+    "store_phone": "+20 100 000 0000",
+    "store_email": "sales@mostelectronics.com",
+    "store_currency": "ج.م",
+    "enable_cod": "true"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Microcontrollers & Dev Boards",
+      "name_ar": "الميكروكنترولر والبوردات",
+      "slug": "microcontrollers",
+      "icon": "fas fa-microchip",
+      "description": "Arduino, ESP32, ESP8266, Raspberry Pi and Development Kits"
+    },
+    {
+      "id": 2,
+      "name": "Sensors & Modules",
+      "name_ar": "الحساسات والموديولات",
+      "slug": "sensors",
+      "icon": "fas fa-wave-square",
+      "description": "Ultrasonic, Temperature, Gas, Motion, and Optical Sensors"
+    },
+    {
+      "id": 3,
+      "name": "Motors & Actuators",
+      "name_ar": "المحركات والمشغلات",
+      "slug": "motors",
+      "icon": "fas fa-cogs",
+      "description": "Servo, Stepper, DC Motors and Driver Shields"
+    },
+    {
+      "id": 4,
+      "name": "Electronic Components",
+      "name_ar": "العناصر الإلكترونية",
+      "slug": "components",
+      "icon": "fas fa-bolt",
+      "description": "Resistors, Capacitors, Diodes, Transistors, and ICs"
+    },
+    {
+      "id": 5,
+      "name": "Power & Batteries",
+      "name_ar": "مزودات الطاقة والبطاريات",
+      "slug": "power",
+      "icon": "fas fa-battery-full",
+      "description": "Lithium Batteries, Step-down Buck Converters, Adapters"
+    },
+    {
+      "id": 6,
+      "name": "Tools, Soldering & Wires",
+      "name_ar": "الأدوات واللحام والأسلاك",
+      "slug": "tools",
+      "icon": "fas fa-tools",
+      "description": "Soldering Irons, Breadboards, Jumper Wires, Multimeters"
+    }
+  ],
+  "shipping_zones": [
+    {
+      "id": 1,
+      "governorate": "Cairo",
+      "governorate_ar": "القاهرة",
+      "shipping_cost": 45,
+      "estimated_days": "24-48 ساعة",
+      "is_active": 1
+    },
+    {
+      "id": 2,
+      "governorate": "Giza",
+      "governorate_ar": "الجيزة",
+      "shipping_cost": 45,
+      "estimated_days": "24-48 ساعة",
+      "is_active": 1
+    },
+    {
+      "id": 3,
+      "governorate": "Alexandria",
+      "governorate_ar": "الإسكندرية",
+      "shipping_cost": 55,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 4,
+      "governorate": "Qalyubia",
+      "governorate_ar": "القليوبية",
+      "shipping_cost": 50,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 5,
+      "governorate": "Sharqia",
+      "governorate_ar": "الشرقية",
+      "shipping_cost": 55,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 6,
+      "governorate": "Dakahlia",
+      "governorate_ar": "الدقهلية - المنصورة",
+      "shipping_cost": 55,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 7,
+      "governorate": "Gharbia",
+      "governorate_ar": "الغربية - طنطا",
+      "shipping_cost": 55,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 8,
+      "governorate": "Monufia",
+      "governorate_ar": "المنوفية",
+      "shipping_cost": 55,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 9,
+      "governorate": "Beheira",
+      "governorate_ar": "البحيرة - دمنهور",
+      "shipping_cost": 60,
+      "estimated_days": "2-4 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 10,
+      "governorate": "Kafr El Sheikh",
+      "governorate_ar": "كفر الشيخ",
+      "shipping_cost": 60,
+      "estimated_days": "2-4 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 11,
+      "governorate": "Damietta",
+      "governorate_ar": "دمياط",
+      "shipping_cost": 60,
+      "estimated_days": "2-4 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 12,
+      "governorate": "Port Said",
+      "governorate_ar": "بورسعيد",
+      "shipping_cost": 60,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 13,
+      "governorate": "Ismailia",
+      "governorate_ar": "الإسماعيلية",
+      "shipping_cost": 60,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 14,
+      "governorate": "Suez",
+      "governorate_ar": "السويس",
+      "shipping_cost": 60,
+      "estimated_days": "2-3 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 15,
+      "governorate": "Beni Suef",
+      "governorate_ar": "بني سويف",
+      "shipping_cost": 70,
+      "estimated_days": "3-4 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 16,
+      "governorate": "Faiyum",
+      "governorate_ar": "الفيوم",
+      "shipping_cost": 70,
+      "estimated_days": "3-4 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 17,
+      "governorate": "Minya",
+      "governorate_ar": "المنيا",
+      "shipping_cost": 75,
+      "estimated_days": "3-5 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 18,
+      "governorate": "Asyut",
+      "governorate_ar": "أسيوط",
+      "shipping_cost": 75,
+      "estimated_days": "3-5 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 19,
+      "governorate": "Sohag",
+      "governorate_ar": "سوهاج",
+      "shipping_cost": 80,
+      "estimated_days": "3-5 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 20,
+      "governorate": "Qena",
+      "governorate_ar": "قنا",
+      "shipping_cost": 85,
+      "estimated_days": "3-5 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 21,
+      "governorate": "Luxor",
+      "governorate_ar": "الأقصر",
+      "shipping_cost": 85,
+      "estimated_days": "3-5 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 22,
+      "governorate": "Aswan",
+      "governorate_ar": "أسوان",
+      "shipping_cost": 90,
+      "estimated_days": "4-6 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 23,
+      "governorate": "Red Sea",
+      "governorate_ar": "البحر الأحمر (الغردقة)",
+      "shipping_cost": 90,
+      "estimated_days": "4-6 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 24,
+      "governorate": "South Sinai",
+      "governorate_ar": "جنوب سيناء (شرم الشيخ)",
+      "shipping_cost": 95,
+      "estimated_days": "4-6 أيام",
+      "is_active": 1
+    },
+    {
+      "id": 25,
+      "governorate": "Matrouh",
+      "governorate_ar": "مطروح والساحل الشمالي",
+      "shipping_cost": 90,
+      "estimated_days": "4-6 أيام",
+      "is_active": 1
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "sku": "ARD-UNO-R3",
+      "name": "Arduino Uno R3 Compatible Board with USB Cable",
+      "name_ar": "بوردة أردوينو أونو R3 مع كابل USB عالي الجودة",
+      "category_id": 1,
+      "cost_price": 180,
+      "margin_percent": 25,
+      "selling_price": 225,
+      "stock_quantity": 12,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1608555885573-7502801c388e?auto=format&fit=crop&w=600&q=80",
+      "description": "بوردة تطوير أردوينو أونو R3 الشهيرة مع متحكم ATmega328P، مثالية للمشاريع التعليمية والهندسية والروبوتات.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 2,
+      "sku": "ESP32-WROOM-32",
+      "name": "ESP32 NodeMCU WiFi + Bluetooth Dev Board",
+      "name_ar": "بوردة ESP32 NodeMCU واي فاي وبلوتوث مدمج",
+      "category_id": 1,
+      "cost_price": 210,
+      "margin_percent": 28.57,
+      "selling_price": 270,
+      "stock_quantity": 2,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80",
+      "description": "معالج ثنائي النواة عالي السرعة يدعم WiFi 2.4GHz وبلوتوث BLE، أساسي لمشاريع إنترنت الأشياء IoT والتحكم الذكي.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 3,
+      "sku": "RPI-4B-4GB",
+      "name": "Raspberry Pi 4 Model B - 4GB RAM",
+      "name_ar": "راسبيري باي 4 موديل B رام 4 جيجابايت أصلية",
+      "category_id": 1,
+      "cost_price": 3400,
+      "margin_percent": 15,
+      "selling_price": 3910,
+      "stock_quantity": 3,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=600&q=80",
+      "description": "كمبيوتر صغير متكامل رباعي النواة مع مخرجي Micro-HDMI بدقة 4K ومنفذي USB 3.0 ومنافذ جيجابت إيثرنت.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 4,
+      "sku": "SEN-HCSR04",
+      "name": "HC-SR04 Ultrasonic Distance Sensor",
+      "name_ar": "حساس المسافة بالموجات فوق الصوتية HC-SR04",
+      "category_id": 2,
+      "cost_price": 28,
+      "margin_percent": 42.85,
+      "selling_price": 40,
+      "stock_quantity": 45,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80",
+      "description": "حساس قياس مسافات دقيق من 2 سم حتى 400 سم، مناسب للروبوتات وتفادي العوائق وتحديد الارتفاعات.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 5,
+      "sku": "SEN-DHT22",
+      "name": "DHT22 AM2302 High Accuracy Temperature & Humidity Sensor",
+      "name_ar": "حساس الحرارة والرطوبة الرقمي عالي الدقة DHT22",
+      "category_id": 2,
+      "cost_price": 95,
+      "margin_percent": 26.31,
+      "selling_price": 119.99,
+      "stock_quantity": 21,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=600&q=80",
+      "description": "حساس حرارة ورطوبة احترافي لقياسات الطقس والبيوت المحمية ومحطات الأرصاد بدقة متناهية.",
+      "created_at": "2026-08-29T17:35:51.670Z",
+      "updated_at": "2026-08-29T17:41:46.282Z"
+    },
+    {
+      "id": 6,
+      "sku": "MOT-SG90",
+      "name": "TowerPro SG90 9g Micro Servo Motor",
+      "name_ar": "موتور سيرفو ميكرو SG90 عالي الجودة 9 جرام",
+      "category_id": 3,
+      "cost_price": 35,
+      "margin_percent": 28.57,
+      "selling_price": 45,
+      "stock_quantity": 28,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1581092795360-fd1ca04f0952?auto=format&fit=crop&w=600&q=80",
+      "description": "محرك سيرفو صغير بزاوية دوران 180 درجة، مناسب لأذرع الروبوتات والسيارات الذكية والكاميرات المتحركة.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 7,
+      "sku": "DRV-L298N",
+      "name": "L298N Dual H-Bridge Motor Driver Module",
+      "name_ar": "درايفر مواتير L298N موديول H-Bridge مزدوج",
+      "category_id": 3,
+      "cost_price": 55,
+      "margin_percent": 36.36,
+      "selling_price": 75,
+      "stock_quantity": 16,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1555680202-c86f0e12f086?auto=format&fit=crop&w=600&q=80",
+      "description": "وحدة تشغيل محركات تيار مستمر DC ومحركات خطوية Stepper مع تبريد ألومنيوم وتحمل تيار حتى 2 أمبير.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 8,
+      "sku": "RES-KIT-600",
+      "name": "600pcs Resistor Assortment Kit (30 Values)",
+      "name_ar": "طقم مقاومات كربوني 600 قطعة - 30 قيمة مختلفة",
+      "category_id": 4,
+      "cost_price": 70,
+      "margin_percent": 35.71,
+      "selling_price": 95,
+      "stock_quantity": 22,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+      "description": "مجموعة متكاملة من المقاومات 1/4 واط تشمل القيم من 10 أوم حتى 1 ميجا أوم مع نسبة خطأ 1%.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 9,
+      "sku": "CAP-KIT-120",
+      "name": "120pcs Electrolytic Capacitor Kit (12 Values)",
+      "name_ar": "طقم مكثفات كيميائية 120 قطعة - 12 قيمة شائعة",
+      "category_id": 4,
+      "cost_price": 65,
+      "margin_percent": 30.76,
+      "selling_price": 85,
+      "stock_quantity": 2,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=600&q=80",
+      "description": "مكثفات كهربائية لتنعيم وتنظيم الجهد من 1uF حتى 470uF بجهد حتى 50 فولت.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 10,
+      "sku": "PWR-LM2596",
+      "name": "LM2596 DC-DC Step-Down Buck Converter Module",
+      "name_ar": "موديول منظم وخافض جهد LM2596 Step-Down",
+      "category_id": 5,
+      "cost_price": 32,
+      "margin_percent": 40.62,
+      "selling_price": 45,
+      "stock_quantity": 35,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1592659762303-90081d14b077?auto=format&fit=crop&w=600&q=80",
+      "description": "منظم جهد خافض تيار مستمر بجهد دخل من 4.5 إلى 40 فولت وخرج قابل للتعديل بدقة عالية.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 11,
+      "sku": "BAT-18650-3000",
+      "name": "18650 Rechargeable Li-ion Battery 3.7V 3000mAh",
+      "name_ar": "بطارية ليثيوم أيون 18650 قابلة للشحن 3.7V سعة 3000mAh",
+      "category_id": 5,
+      "cost_price": 80,
+      "margin_percent": 31.25,
+      "selling_price": 105,
+      "stock_quantity": 19,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1619725002198-6a689b72f41d?auto=format&fit=crop&w=600&q=80",
+      "description": "بطارية ليثيوم عالية السعة لتشغيل مشاريع الروبوتات والباور بنك والإلكترونيات المحمولة بأمان.",
+      "created_at": "2026-08-29T17:35:51.670Z"
+    },
+    {
+      "id": 12,
+      "sku": "TOOL-SOLD-60W",
+      "name": "60W Adjustable Temperature Soldering Iron Kit",
+      "name_ar": "كاوية لحام قصدير 60 واط مع تحكم في درجة الحرارة",
+      "category_id": 6,
+      "cost_price": 160,
+      "margin_percent": 50,
+      "selling_price": 240,
+      "stock_quantity": 11,
+      "is_active": 1,
+      "image_url": "https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=600&q=80",
+      "description": "طقم كاوية لحام احترافية مع مفتاح تحكم بالحرارة 200-450 درجة مئوية مع رؤوس إضافية وحامل كاوية.",
+      "created_at": "2026-08-29T17:35:51.670Z",
+      "updated_at": "2026-08-29T17:43:05.182Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "order_number": "ORD-834190",
+      "customer_name": "محمود السيد",
+      "customer_phone": "01012345678",
+      "customer_email": "mahmoud@example.com",
+      "address": "سيدي جابر - شارع المشير",
+      "governorate": "الإسكندرية",
+      "shipping_cost": 55,
+      "items_total": 450,
+      "total_amount": 505,
+      "total_cost": 360,
+      "total_profit": 90,
+      "payment_method": "cod",
+      "notes": "يرجى الاتصال قبل الوصول",
+      "status": "pending",
+      "created_at": "2026-08-29T17:36:17.335Z"
+    }
+  ],
+  "order_items": [
+    {
+      "id": 1,
+      "order_id": 1,
+      "product_id": 1,
+      "product_name": "بوردة أردوينو أونو R3 مع كابل USB عالي الجودة",
+      "cost_price": 180,
+      "selling_price": 225,
+      "quantity": 2,
+      "subtotal_cost": 360,
+      "subtotal_selling": 450,
+      "profit": 90
+    }
+  ],
+  "inventory_logs": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "change_type": "purchase_in",
+      "quantity_changed": 14,
+      "cost_price": 180,
+      "total_value": 2520,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 2,
+      "product_id": 2,
+      "change_type": "purchase_in",
+      "quantity_changed": 2,
+      "cost_price": 210,
+      "total_value": 420,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 3,
+      "product_id": 3,
+      "change_type": "purchase_in",
+      "quantity_changed": 3,
+      "cost_price": 3400,
+      "total_value": 10200,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 4,
+      "product_id": 4,
+      "change_type": "purchase_in",
+      "quantity_changed": 45,
+      "cost_price": 28,
+      "total_value": 1260,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 5,
+      "product_id": 5,
+      "change_type": "purchase_in",
+      "quantity_changed": 1,
+      "cost_price": 95,
+      "total_value": 95,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 6,
+      "product_id": 6,
+      "change_type": "purchase_in",
+      "quantity_changed": 28,
+      "cost_price": 35,
+      "total_value": 980,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 7,
+      "product_id": 7,
+      "change_type": "purchase_in",
+      "quantity_changed": 16,
+      "cost_price": 55,
+      "total_value": 880,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 8,
+      "product_id": 8,
+      "change_type": "purchase_in",
+      "quantity_changed": 22,
+      "cost_price": 70,
+      "total_value": 1540,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 9,
+      "product_id": 9,
+      "change_type": "purchase_in",
+      "quantity_changed": 2,
+      "cost_price": 65,
+      "total_value": 130,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 10,
+      "product_id": 10,
+      "change_type": "purchase_in",
+      "quantity_changed": 35,
+      "cost_price": 32,
+      "total_value": 1120,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 11,
+      "product_id": 11,
+      "change_type": "purchase_in",
+      "quantity_changed": 19,
+      "cost_price": 80,
+      "total_value": 1520,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 12,
+      "product_id": 12,
+      "change_type": "purchase_in",
+      "quantity_changed": 11,
+      "cost_price": 160,
+      "total_value": 1760,
+      "reason": "إضافة منتج أولي للمخزن",
+      "created_at": "2026-08-29T17:35:51.671Z"
+    },
+    {
+      "id": 13,
+      "product_id": 1,
+      "change_type": -2,
+      "quantity_changed": 180,
+      "cost_price": 360,
+      "total_value": null,
+      "created_at": "2026-08-29T17:36:17.340Z"
+    }
+  ]
+}

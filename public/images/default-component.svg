@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <rect width="200" height="200" fill="#f8fafc" rx="12"/>
+  <rect x="50" y="50" width="100" height="100" fill="#930031" rx="8"/>
+  <circle cx="100" cy="100" r="25" fill="#ffffff" opacity="0.9"/>
+  <path d="M100 85 L100 115 M85 100 L115 100" stroke="#930031" stroke-width="4" stroke-linecap="round"/>
+  <!-- Pins -->
+  <line x1="30" y1="70" x2="50" y2="70" stroke="#64748b" stroke-width="4"/>
+  <line x1="30" y1="100" x2="50" y2="100" stroke="#64748b" stroke-width="4"/>
+  <line x1="30" y1="130" x2="50" y2="130" stroke="#64748b" stroke-width="4"/>
+  <line x1="150" y1="70" x2="170" y2="70" stroke="#64748b" stroke-width="4"/>
+  <line x1="150" y1="100" x2="170" y2="100" stroke="#64748b" stroke-width="4"/>
+  <line x1="150" y1="130" x2="170" y2="130" stroke="#64748b" stroke-width="4"/>
+</svg>

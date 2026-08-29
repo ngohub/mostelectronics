@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تفاصيل القطعة الإلكترونية | Most Electronics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="container">
+      <div><i class="fas fa-bolt" style="color:#ffb703;"></i> متجر إلكترونيات مصر - قطع غيار وحساسات وبوردات أصلية</div>
+      <div class="top-bar-links">
+        <a href="/admin.html"><i class="fas fa-lock"></i> لوحة تحكم الإدارة</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container">
+        <a href="/" class="logo-wrap">
+          <div class="logo-badge"><i class="fas fa-microchip"></i></div>
+          <div class="logo-text">
+            <h1>MOST ELECTRONICS</h1>
+            <p>متجر المكونات والقطع الإلكترونية</p>
+          </div>
+        </a>
+
+        <div class="header-actions">
+          <a href="/" class="action-btn">
+            <i class="fas fa-home"></i> الرئيسية
+          </a>
+          <button class="action-btn cart-trigger" onclick="openCartDrawer()">
+            <i class="fas fa-shopping-cart"></i>
+            <span>السلة</span>
+            <span class="cart-count-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Product Details Container -->
+  <main class="container" style="padding: 40px 20px;">
+    <div id="product-detail-wrap" style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; background: white; padding: 35px; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+      <div style="text-align:center; padding: 40px;"><i class="fas fa-spinner fa-spin fa-2x" style="color:var(--primary-color);"></i> جاري تحميل تفاصيل القطعة...</div>
+    </div>
+  </main>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="cart-drawer-overlay" id="cart-drawer-overlay" onclick="if(event.target === this) closeCartDrawer()">
+    <div class="cart-drawer">
+      <div class="cart-drawer-header">
+        <div class="cart-drawer-title"><i class="fas fa-shopping-basket" style="color:var(--primary-color);"></i> سلة المشتريات</div>
+        <button class="cart-close-btn" onclick="closeCartDrawer()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cart-items-list" id="cart-drawer-items"></div>
+      <div class="cart-drawer-footer">
+        <div class="cart-total-row">
+          <span>إجمالي المكونات:</span>
+          <span class="cart-total-val" id="cart-drawer-total">0.00 ج.م</span>
+        </div>
+        <a href="/checkout.html" class="btn-checkout"><i class="fas fa-arrow-left"></i> متابعة الشراء</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      Cart.updateUI();
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+
+      if (!productId) {
+        window.location.href = '/';
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/products/${productId}`);
+        if (!res.ok) throw new Error('Product not found');
+        const p = await res.json();
+
+        const isLow = p.stock_quantity > 0 && p.stock_quantity <= 3;
+        const isOut = p.stock_quantity <= 0;
+
+        let stockBadge = '';
+        if (isOut) {
+          stockBadge = '<span class="badge badge-out-of-stock" style="font-size:13px; padding:6px 12px;"><i class="fas fa-times-circle"></i> نفد من المخزن</span>';
+        } else if (isLow) {
+          stockBadge = `<span class="badge badge-low-stock" style="font-size:13px; padding:6px 12px;"><i class="fas fa-exclamation-triangle"></i> متبقي في المخزن ${p.stock_quantity} قطع فقط!</span>`;
+        } else {
+          stockBadge = '<span class="badge badge-in-stock" style="font-size:13px; padding:6px 12px;"><i class="fas fa-check-circle"></i> متوفر في المخزن</span>';
+        }
+
+        const wrap = document.getElementById('product-detail-wrap');
+        wrap.innerHTML = `
+          <!-- Image -->
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:25px; display:flex; align-items:center; justify-content:center;">
+            <img src="${p.image_url}" alt="${p.name_ar}" style="max-height:350px; object-fit:contain;" onerror="this.src='https://via.placeholder.com/350'">
+          </div>
+
+          <!-- Info -->
+          <div style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="display:flex; gap:8px; margin-bottom:12px;">
+                <span class="badge badge-category" style="font-size:12px; padding:4px 10px;">${p.category_name_ar}</span>
+                ${stockBadge}
+              </div>
+
+              <div style="font-size:13px; color:#64748b; font-weight:600; margin-bottom:6px;">كود الصنف (SKU): ${p.sku}</div>
+              <h1 style="font-size:24px; font-weight:800; color:#1e293b; margin-bottom:10px; line-height:1.4;">${p.name_ar}</h1>
+              <div style="font-size:14px; color:#64748b; margin-bottom:20px; font-weight:600;">${p.name}</div>
+
+              <div style="background:#fdf2f4; border:1.5px dashed var(--primary-color); border-radius:8px; padding:18px; margin-bottom:25px; display:inline-block;">
+                <span style="font-size:13px; color:#64748b;">سعر القطعة:</span>
+                <div style="font-size:32px; font-weight:900; color:var(--primary-color);">
+                  ${p.selling_price.toFixed(2)} <small style="font-size:18px; font-weight:700;">ج.م</small>
+                </div>
+              </div>
+
+              <div style="margin-bottom:25px;">
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">الوصف والمواصفات:</h3>
+                <p style="font-size:14px; color:#475569; line-height:1.8;">${p.description || 'مكون إلكتروني عالي الجودة متوافق مع كافة المعايير الهندسية والتعليمية.'}</p>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div style="border-top:1px solid #e2e8f0; padding-top:20px; display:flex; align-items:center; gap:15px;">
+              <div style="display:flex; align-items:center; border:1.5px solid #cbd5e1; border-radius:6px; overflow:hidden;">
+                <button onclick="changeQty(-1)" style="padding:10px 16px; background:#f1f5f9; border:none; cursor:pointer; font-weight:800; font-size:16px;">-</button>
+                <input type="number" id="detail-qty" value="1" min="1" max="${p.stock_quantity}" style="width:50px; text-align:center; border:none; font-weight:800; font-size:16px; outline:none;" readonly>
+                <button onclick="changeQty(1, ${p.stock_quantity})" style="padding:10px 16px; background:#f1f5f9; border:none; cursor:pointer; font-weight:800; font-size:16px;">+</button>
+              </div>
+
+              <button class="btn-add-cart" style="padding:14px 28px; font-size:16px;" ${isOut ? 'disabled' : ''} onclick="addToCartDetail(${p.id})">
+                <i class="fas fa-cart-plus"></i> ${isOut ? 'غير متوفر حالياً' : 'إضافة إلى السلة'}
+              </button>
+
+              <a href="/checkout.html" class="btn-primary" style="background:#1e293b; padding:14px 24px; font-size:15px;" onclick="addToCartDetail(${p.id})">
+                شراء فوري <i class="fas fa-bolt" style="color:#ffb703;"></i>
+              </a>
+            </div>
+          </div>
+        `;
+      } catch (err) {
+        document.getElementById('product-detail-wrap').innerHTML = '<div style="color:red; text-align:center; padding:40px;">المنتج غير موجود أو حدث خطأ.</div>';
+      }
+    });
+
+    function changeQty(delta, max = 999) {
+      const input = document.getElementById('detail-qty');
+      let val = parseInt(input.value, 10) + delta;
+      if (val < 1) val = 1;
+      if (val > max) val = max;
+      input.value = val;
+    }
+
+    async function addToCartDetail(productId) {
+      const input = document.getElementById('detail-qty');
+      const qty = parseInt(input.value, 10) || 1;
+      try {
+        const res = await fetch(`/api/products/${productId}`);
+        const prod = await res.json();
+        const added = Cart.addItem(prod, qty);
+        if (added) openCartDrawer();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

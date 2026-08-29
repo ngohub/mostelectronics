@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الإدارة الذكية والمخزون | Most Electronics ERP</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+
+  <!-- ================= 1. Admin Login Screen (If Not Authenticated) ================= -->
+  <div id="login-screen" class="login-screen" style="display:none;">
+    <div class="login-card">
+      <div class="login-logo">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <h2>تسجيل دخول الإدارة</h2>
+      <p>أدخل بيانات الدخول للوصول إلى لوحة التحكم وحسابات الأرباح والمخازن</p>
+      
+      <div id="login-error" style="background:#fee2e2; color:#b91c1c; padding:10px; border-radius:6px; font-size:13px; margin-bottom:15px; display:none;"></div>
+
+      <form id="admin-login-form">
+        <div style="margin-bottom: 15px; text-align: right;">
+          <label style="display:block; font-size:13px; font-weight:700; margin-bottom:5px;">اسم المستخدم</label>
+          <input type="text" id="login-username" value="admin" style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:14px; outline:none;" required>
+        </div>
+
+        <div style="margin-bottom: 20px; text-align: right;">
+          <label style="display:block; font-size:13px; font-weight:700; margin-bottom:5px;">كلمة المرور</label>
+          <input type="password" id="login-password" value="admin123" style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:6px; font-family:inherit; font-size:14px; outline:none;" required>
+          <small style="color:#64748b; display:block; margin-top:4px;">(الافتراضي: admin / admin123)</small>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%; padding:12px; font-size:15px;">
+          <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= 2. Main Admin Dashboard Application ================= -->
+  <div id="admin-app" style="display:none; width:100%; min-height:100vh;">
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon">
+          <i class="fas fa-microchip"></i>
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>MOST ELECTRONICS</h2>
+          <span>لوحة الإدارة والحسابات الذكية</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#" class="nav-link active" data-tab="overview">
+          <i class="fas fa-chart-pie"></i>
+          <span>لوحة المؤشرات العامة</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="products">
+          <i class="fas fa-boxes-stacked"></i>
+          <span>القطع والتسعير الذكي</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="low-stock">
+          <i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i>
+          <span>تنبيه النواقص اليومي</span>
+          <span class="nav-badge" id="low-stock-nav-badge" style="display:none;">0</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="orders">
+          <i class="fas fa-shopping-cart"></i>
+          <span>الطلبات والمبيعات</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="finance">
+          <i class="fas fa-coins" style="color:#10b981;"></i>
+          <span>سجل الوارد والصادر والأرباح</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="shipping">
+          <i class="fas fa-shipping-fast"></i>
+          <span>أسعار الشحن بالمحافظات</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="exports">
+          <i class="fas fa-file-excel" style="color:#107c41;"></i>
+          <span>مركز تصدير التقارير و PDF</span>
+        </a>
+
+        <a href="#" class="nav-link" data-tab="settings">
+          <i class="fas fa-sliders-h"></i>
+          <span>إعدادات هامش الربح والمتجر</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-admin-logout" id="btn-admin-logout">
+          <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+      
+      <!-- Top Admin Header -->
+      <header class="admin-header">
+        <div class="admin-header-title">
+          <h1>نظام إدارة متجر الإلكترونيات والمخزون الذكي</h1>
+        </div>
+        <div class="admin-header-actions">
+          <a href="/catalog.html" target="_blank" class="btn-preview-store" style="color:#930031; border-color:#fecaca; background:#fff1f2;">
+            <i class="fas fa-file-pdf"></i> معاينة كتالوج الأسعار (PDF)
+          </a>
+          <a href="/" target="_blank" class="btn-preview-store">
+            <i class="fas fa-external-link-alt"></i> عرض واجهة المتجر
+          </a>
+        </div>
+      </header>
+
+      <div class="admin-body-content">
+
+        <!-- ================= TAB 1: OVERVIEW ================= -->
+        <div class="tab-panel active" id="tab-overview">
+          
+          <!-- Low Stock Alert Banner -->
+          <div class="alert-banner" id="overview-low-stock-banner" style="display:none;">
+            <div class="alert-banner-content">
+              <i class="fas fa-exclamation-triangle fa-lg"></i>
+              <div>تنبيه مخزون: يوجد <strong id="banner-low-stock-count">0</strong> قطع إلكترونية أوشكت على النفاد (3 قطع أو أقل)!</div>
+            </div>
+            <button class="alert-banner-btn" onclick="document.querySelector('[data-tab=low-stock]').click()">
+              <i class="fas fa-eye"></i> مراجعة قائمة النواقص
+            </button>
+          </div>
+
+          <!-- KPI Cards Grid -->
+          <div class="kpi-grid">
+            <div class="kpi-card green">
+              <div class="kpi-info">
+                <span>إجمالي المبيعات والإيرادات</span>
+                <div class="kpi-val" id="kpi-revenue">0.00 ج.م</div>
+                <div class="kpi-sub">المبالغ الإجمالية المحصلة</div>
+              </div>
+              <div class="kpi-icon-box green"><i class="fas fa-wallet"></i></div>
+            </div>
+
+            <div class="kpi-card amber">
+              <div class="kpi-info">
+                <span>صافي الأرباح الفعلية</span>
+                <div class="kpi-val" id="kpi-profit" style="color:#059669;">+0.00 ج.م</div>
+                <div class="kpi-sub">بعد خصم سعر التكلفة الأصلي</div>
+              </div>
+              <div class="kpi-icon-box amber"><i class="fas fa-chart-line"></i></div>
+            </div>
+
+            <div class="kpi-card blue">
+              <div class="kpi-info">
+                <span>إجمالي الطلبات المسجلة</span>
+                <div class="kpi-val" id="kpi-orders">0</div>
+                <div class="kpi-sub">طلبات الشحن للعملاء</div>
+              </div>
+              <div class="kpi-icon-box blue"><i class="fas fa-shopping-bag"></i></div>
+            </div>
+
+            <div class="kpi-card red">
+              <div class="kpi-info">
+                <span>قطع قاربت على النفاد (&le;3)</span>
+                <div class="kpi-val" id="kpi-low-stock" style="color:#dc2626;">0</div>
+                <div class="kpi-sub">تحتاج إعادة طلب وتزويد</div>
+              </div>
+              <div class="kpi-icon-box red"><i class="fas fa-exclamation-circle"></i></div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-info">
+                <span>إجمالي الأصناف بالمخزن</span>
+                <div class="kpi-val" id="kpi-products-count">0</div>
+                <div class="kpi-sub">إجمالي قيمة التكلفة: <strong id="kpi-stock-cost-val">0 ج.م</strong></div>
+              </div>
+              <div class="kpi-icon-box"><i class="fas fa-cubes"></i></div>
+            </div>
+          </div>
+
+          <!-- Recent Orders Section -->
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-clock" style="color:var(--admin-primary);"></i> أحدث الطلبات المستلمة
+              </div>
+              <div class="card-actions">
+                <button class="btn-primary" onclick="document.querySelector('[data-tab=orders]').click()">
+                  عرض جميع الطلبات
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>رقم الطلب</th>
+                    <th>العميل والهاتف</th>
+                    <th>المحافظة</th>
+                    <th>الإجمالي</th>
+                    <th>صافي الربح</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-orders-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ================= TAB 2: PRODUCTS & SMART PRICING ================= -->
+        <div class="tab-panel" id="tab-products">
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-boxes-stacked" style="color:var(--admin-primary);"></i> إدارة القطع والمكونات الإلكترونية وحساب الأسعار
+              </div>
+              <div class="card-actions">
+                <a href="/catalog.html" target="_blank" class="btn-primary" style="background:#dc2626;">
+                  <i class="fas fa-file-pdf"></i> كتالوج الأسعار PDF
+                </a>
+                <a href="/api/export/products" class="btn-excel" target="_blank">
+                  <i class="fas fa-file-excel"></i> تصدير إكسل
+                </a>
+                <button class="btn-primary" onclick="openProductModal(false)">
+                  <i class="fas fa-plus"></i> إضافة قطعة جديدة
+                </button>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>كود الصنف (SKU)</th>
+                    <th>اسم القطعة بالعربي</th>
+                    <th>القسم</th>
+                    <th>سعر التكلفة (ج.م)</th>
+                    <th>هامش الربح (%)</th>
+                    <th>سعر البيع للجمهور (ج.م)</th>
+                    <th>صافي الربح للقطعة</th>
+                    <th>المخزون</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-products-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 3: LOW STOCK ALERTS ================= -->
+        <div class="tab-panel" id="tab-low-stock">
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-exclamation-triangle" style="color:#ef4444;"></i> تقرير النواقص اليومي والقطع التي قاربت على النفاد (&le; 3 قطع)
+              </div>
+              <div class="card-actions">
+                <a href="/api/export/low-stock" class="btn-excel" target="_blank">
+                  <i class="fas fa-file-download"></i> تحميل تقرير النواقص اليومي Excel
+                </a>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>كود الصنف (SKU)</th>
+                    <th>اسم القطعة</th>
+                    <th>القسم</th>
+                    <th>الرصيد المتبقي</th>
+                    <th>سعر التكلفة للقطعة</th>
+                    <th>الكمية المراد إضافتها</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="low-stock-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 4: ORDERS ================= -->
+        <div class="tab-panel" id="tab-orders">
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-shopping-cart" style="color:var(--admin-primary);"></i> سجل الطلبات والمبيعات والشحن
+              </div>
+              <div class="card-actions">
+                <a href="/api/export/financial-ledger" class="btn-excel" target="_blank">
+                  <i class="fas fa-file-excel"></i> تصدير شيت الطلبات Excel
+                </a>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>رقم الطلب / التاريخ</th>
+                    <th>العميل</th>
+                    <th>العنوان والمحافظة</th>
+                    <th>قيمة المواد</th>
+                    <th>الشحن</th>
+                    <th>إجمالي الفاتورة</th>
+                    <th>صافي الربح</th>
+                    <th>حالة الطلب</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 5: FINANCIAL LEDGER ================= -->
+        <div class="tab-panel" id="tab-finance">
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-receipt" style="color:#10b981;"></i> دفتر الأستاذ وسجل حركة الوارد والصادر وصافي الأرباح
+              </div>
+              <div class="card-actions">
+                <a href="/api/export/financial-ledger" class="btn-excel" target="_blank">
+                  <i class="fas fa-file-excel"></i> تصدير سجل الأرباح كاملاً (Excel)
+                </a>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>التاريخ والوقت</th>
+                    <th>نوع الحركة</th>
+                    <th>اسم القطعة والكود</th>
+                    <th>الكمية</th>
+                    <th>سعر التكلفة</th>
+                    <th>البيان / السبب</th>
+                  </tr>
+                </thead>
+                <tbody id="finance-ledger-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 6: SHIPPING RATES ================= -->
+        <div class="tab-panel" id="tab-shipping">
+          <div class="admin-card">
+            <div class="card-header-flex">
+              <div class="card-title">
+                <i class="fas fa-shipping-fast" style="color:var(--admin-primary);"></i> أسعار الشحن والتوصيل لمحافظات مصر
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>المحافظة</th>
+                    <th>تكلفة الشحن (ج.م)</th>
+                    <th>مدة التوصيل المقدرة</th>
+                    <th>حالة التوصيل</th>
+                    <th>حفظ</th>
+                  </tr>
+                </thead>
+                <tbody id="shipping-rates-tbody">
+                  <!-- Loaded via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 7: EXPORTS CENTER ================= -->
+        <div class="tab-panel" id="tab-exports">
+          <div class="admin-card" style="padding: 30px;">
+            <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">
+              <i class="fas fa-file-export" style="color:#107c41;"></i> مركز تصدير تقارير الإكسل والـ PDF (Exports Center)
+            </h2>
+            <p style="color: var(--admin-muted); font-size: 14px; margin-bottom: 25px;">
+              يمكنك تحميل وتصدير كافة بيانات المتجر وكتالوج المنتجات والأسعار بنسق Excel و PDF:
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+              
+              <!-- PDF Catalog Export Box -->
+              <div style="border:2px solid #f87171; border-radius:12px; padding:20px; background:#fff1f2; text-align:center;">
+                <i class="fas fa-file-pdf fa-3x" style="color:#dc2626; margin-bottom:15px;"></i>
+                <h3 style="font-size:16px; font-weight:800; color:#991b1b; margin-bottom:8px;">كتالوج المنتجات والأسعار (PDF)</h3>
+                <p style="font-size:12px; color:#64748b; margin-bottom:18px;">كتالوج مصور وشامل للجمهور يحتوي على كافة القطع الإلكترونية وأسعار البيع الحالية محدثة لحظياً.</p>
+                <a href="/catalog.html" target="_blank" class="btn-primary" style="width:100%; justify-content:center; background:#dc2626;">
+                  <i class="fas fa-eye"></i> معاينة وتحميل كتالوج PDF
+                </a>
+              </div>
+
+              <div style="border:1.5px solid #e2e8f0; border-radius:12px; padding:20px; background:#f8fafc; text-align:center;">
+                <i class="fas fa-microchip fa-3x" style="color:#930031; margin-bottom:15px;"></i>
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">شيت المنتجات والتسعير والأرباح</h3>
+                <p style="font-size:12px; color:#64748b; margin-bottom:18px;">يحتوي على كافة القطع، أسعار التكلفة، هامش الربح، سعر البيع، وكميات المخزون.</p>
+                <a href="/api/export/products" class="btn-excel" style="width:100%; justify-content:center;" target="_blank">
+                  <i class="fas fa-download"></i> تحميل شيت المنتجات (.xlsx)
+                </a>
+              </div>
+
+              <div style="border:1.5px solid #fecaca; border-radius:12px; padding:20px; background:#fff1f2; text-align:center;">
+                <i class="fas fa-exclamation-triangle fa-3x" style="color:#dc2626; margin-bottom:15px;"></i>
+                <h3 style="font-size:16px; font-weight:800; color:#991b1b; margin-bottom:8px;">تقرير النواقص اليومي</h3>
+                <p style="font-size:12px; color:#64748b; margin-bottom:18px;">حصر فوري لجميع الأصناف التي يقل رصيدها عن 3 قطع مع حساب التكلفة التقديرية لإعادة الشراء.</p>
+                <a href="/api/export/low-stock" class="btn-excel" style="width:100%; justify-content:center; background:#dc2626;" target="_blank">
+                  <i class="fas fa-download"></i> تحميل تقرير النواقص (.xlsx)
+                </a>
+              </div>
+
+              <div style="border:1.5px solid #e2e8f0; border-radius:12px; padding:20px; background:#f8fafc; text-align:center;">
+                <i class="fas fa-file-invoice-dollar fa-3x" style="color:#10b981; margin-bottom:15px;"></i>
+                <h3 style="font-size:16px; font-weight:800; margin-bottom:8px;">سجل المبيعات والأرباح الفعلية</h3>
+                <p style="font-size:12px; color:#64748b; margin-bottom:18px;">تفاصيل جميع الفواتير الصادرة، بيانات العملاء، المحافظات، الإيرادات، وصافي الربح المحقق.</p>
+                <a href="/api/export/financial-ledger" class="btn-excel" style="width:100%; justify-content:center;" target="_blank">
+                  <i class="fas fa-download"></i> تحميل سجل المبيعات (.xlsx)
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= TAB 8: SETTINGS ================= -->
+        <div class="tab-panel" id="tab-settings">
+          <div class="admin-card" style="max-width: 650px; padding: 25px;">
+            <div class="card-title" style="margin-bottom: 20px; border-bottom: 1.5px solid var(--admin-border); padding-bottom: 10px;">
+              <i class="fas fa-sliders-h" style="color:var(--admin-primary);"></i> إعدادات المتجر وهامش الربح الافتراضي
+            </div>
+
+            <form onsubmit="saveSettings(event)">
+              <div class="form-group">
+                <label>نسبة هامش الربح الافتراضية للمتجر (%)</label>
+                <input type="number" id="setting-default-margin" step="0.1" class="form-control" placeholder="20" required>
+                <small style="color:var(--admin-muted); display:block; margin-top:4px;">تطبق تلقائياً على أي منتج جديد إذا لم يتم تخصيص نسبة أخرى.</small>
+              </div>
+
+              <div class="form-group">
+                <label>حد تنبيه النواقص للقطع في المخزن (قطع)</label>
+                <input type="number" id="setting-low-stock" class="form-control" placeholder="3" required>
+                <small style="color:var(--admin-muted); display:block; margin-top:4px;">أي قطعة يصل رصيدها لهذا الرقم أو أقل ستظهر فوراً في تقرير النواقص اليومي.</small>
+              </div>
+
+              <div class="form-group">
+                <label>اسم المتجر</label>
+                <input type="text" id="setting-store-name" class="form-control" required>
+              </div>
+
+              <div class="form-group">
+                <label>رقم هاتف المتجر والواتساب</label>
+                <input type="text" id="setting-store-phone" class="form-control" required>
+              </div>
+
+              <button type="submit" class="btn-primary" style="padding: 12px 24px;">
+                <i class="fas fa-save"></i> حفظ الإعدادات
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ================= Add / Edit Product Modal (With Live Calculator) ================= -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="product-modal-title">إضافة قطعة إلكترونية جديدة</h3>
+        <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+      </div>
+
+      <form id="product-form">
+        <div class="modal-body">
+          
+          <div style="display:grid; grid-template-columns: 1fr 2fr; gap:15px; margin-bottom:15px;">
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">كود الصنف (SKU)</label>
+              <input type="text" id="prod-sku" class="form-control" placeholder="ARD-UNO-01" required>
+            </div>
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">القسم والتصنيف</label>
+              <select id="prod-category" class="form-control" required></select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>اسم القطعة بالعربي <span style="color:red;">*</span></label>
+            <input type="text" id="prod-name-ar" class="form-control" placeholder="مثال: بوردة أردوينو أونو R3 أصلية" required>
+          </div>
+
+          <div class="form-group">
+            <label>اسم القطعة بالإنجليزية (اختياري)</label>
+            <input type="text" id="prod-name-en" class="form-control" placeholder="Arduino Uno R3 Board">
+          </div>
+
+          <!-- SMART PROFIT MARGIN CALCULATOR BOX -->
+          <div style="background:#fdf2f4; border:1.5px solid #fecaca; border-radius:8px; padding:15px; margin: 15px 0;">
+            <div style="font-size:13px; font-weight:800; color:#930031; margin-bottom:10px;">
+              <i class="fas fa-calculator"></i> حاسبة التسعير وهامش الربح الذكية:
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:12px;">
+              <div>
+                <label style="font-size:12px; font-weight:700; color:#1e293b;">سعر التكلفة (ج.م) *</label>
+                <input type="number" step="0.01" id="prod-cost-price" class="form-control" placeholder="10.00" required>
+              </div>
+
+              <div>
+                <label style="font-size:12px; font-weight:700; color:#1e293b;">هامش الربح (%)</label>
+                <input type="number" step="0.1" id="prod-margin-percent" class="form-control" placeholder="20.0">
+              </div>
+
+              <div>
+                <label style="font-size:12px; font-weight:700; color:#930031;">سعر البيع للجمهور (ج.م)</label>
+                <input type="number" step="0.01" id="prod-selling-price" class="form-control" placeholder="12.00" style="border-color:#930031; font-weight:800; color:#930031;" required>
+              </div>
+            </div>
+
+            <!-- Live Calculation Preview -->
+            <div class="calc-preview-card">
+              <div class="calc-box-item">
+                <span>سعر التكلفة:</span>
+                <strong id="calc-preview-cost">0.00 ج.م</strong>
+              </div>
+              <div class="calc-box-item">
+                <span>نسبة الربح:</span>
+                <strong id="calc-preview-margin">0%</strong>
+              </div>
+              <div class="calc-box-item">
+                <span>صافي الربح المتوقع للقطعة:</span>
+                <strong class="highlight" id="calc-preview-profit">+0.00 ج.م</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:15px;">
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">الكمية المتوفرة بالمخزن</label>
+              <input type="number" id="prod-stock" class="form-control" value="10" required>
+            </div>
+            <div>
+              <label style="display:block; font-size:12px; font-weight:700; margin-bottom:4px;">رفع صورة القطعة من الجهاز</label>
+              <input type="file" id="prod-image-file" class="form-control" accept="image/*">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>أو رابط صورة خارجية (URL)</label>
+            <input type="text" id="prod-image-url" class="form-control" placeholder="https://...">
+          </div>
+
+          <div class="form-group">
+            <label>وصف القطعة والمواصفات الفنية</label>
+            <textarea id="prod-description" class="form-control" rows="3" placeholder="مواصفات الجهد والتيار والاستخدامات..."></textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-primary" style="background:#64748b;" onclick="closeProductModal()">إلغاء</button>
+          <button type="submit" class="btn-primary"><i class="fas fa-save"></i> حفظ القطعة والتسعير</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= Order Invoice Modal ================= -->
+  <div class="modal-overlay" id="invoice-modal">
+    <div class="modal-box" style="max-width: 600px;">
+      <div class="modal-header">
+        <h3>تفاصيل الفاتورة والطلب</h3>
+        <button class="modal-close" onclick="document.getElementById('invoice-modal').classList.remove('open')"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body" id="invoice-modal-content">
+        <!-- Injected via JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary" onclick="window.print()"><i class="fas fa-print"></i> طباعة</button>
+        <button class="btn-primary" style="background:#64748b;" onclick="document.getElementById('invoice-modal').classList.remove('open')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

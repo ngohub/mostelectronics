@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إتمام الطلب وبيانات الشحن | Most Electronics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-main">
+      <div class="container" style="justify-content:space-between;">
+        <a href="/" class="logo-wrap">
+          <div class="logo-badge"><i class="fas fa-microchip"></i></div>
+          <div class="logo-text">
+            <h1>MOST ELECTRONICS</h1>
+            <p>إتمام الطلب وحساب مصاريف التوصيل</p>
+          </div>
+        </a>
+
+        <a href="/" class="action-btn">
+          <i class="fas fa-arrow-right"></i> العودة للمتجر
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Container -->
+  <div class="container checkout-page-wrap">
+    
+    <div style="margin-bottom: 25px;">
+      <h2 style="font-size: 24px; font-weight: 800; color: var(--text-main);"><i class="fas fa-truck-ramp-box" style="color:var(--primary-color);"></i> إتمام الطلب وتحديد موقع التوصيل</h2>
+      <p style="color: var(--text-muted); font-size: 14px;">أدخل بياناتك وسيتم احتساب تكلفة الشحن تلقائياً حسب محافظتك وإضافتها للإجمالي.</p>
+    </div>
+
+    <div class="checkout-grid">
+      
+      <!-- Left: Customer Information & Governorate Selection -->
+      <div class="checkout-card">
+        <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 20px; border-bottom: 1.5px solid var(--border-color); padding-bottom: 10px;">
+          <i class="fas fa-user-edit" style="color:var(--primary-color);"></i> 1. بيانات المستلم وعنوان التوصيل
+        </h3>
+
+        <form id="checkout-form">
+          <div class="form-group">
+            <label for="cust-name">الاسم بالكامل <span style="color:red;">*</span></label>
+            <input type="text" id="cust-name" class="form-control" placeholder="مثال: أحمد محمد علي" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+              <label for="cust-phone">رقم الهاتف (للتواصل وتأكيد الشحن) <span style="color:red;">*</span></label>
+              <input type="tel" id="cust-phone" class="form-control" placeholder="010XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+              <label for="cust-email">البريد الإلكتروني (اختياري)</label>
+              <input type="email" id="cust-email" class="form-control" placeholder="name@example.com">
+            </div>
+          </div>
+
+          <!-- Dynamic Governorate Selection -->
+          <div class="form-group" style="background:#fff1f2; padding:15px; border-radius:8px; border:1px solid #fecaca;">
+            <label for="governorate-select" style="color:#991b1b; font-size:14px; font-weight:800;">
+              <i class="fas fa-map-marker-alt"></i> اختر المحافظة (لحساب مصاريف الشحن تلقائياً) <span style="color:red;">*</span>
+            </label>
+            <select id="governorate-select" class="form-control" style="font-weight:700; border-color:#f87171; background:#fff;" required>
+              <option value="">جاري تحميل المحافظات وأسعار الشحن...</option>
+            </select>
+            <div id="shipping-note" style="margin-top:8px; font-size:12px; color:#991b1b; display:none;"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="cust-address">العنوان التفصيلي (المنطقة، الشارع، رقم العمارة، الشقة) <span style="color:red;">*</span></label>
+            <textarea id="cust-address" class="form-control" rows="3" placeholder="مثال: الدقي - شارع التحرير - عمارة 15 - الدور الثالث - شقة 7" required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="order-notes">ملاحظات إضافية للمندوب (اختياري)</label>
+            <input type="text" id="order-notes" class="form-control" placeholder="ملاحظات حول وقت الاستلام أو طريقة الوصول...">
+          </div>
+
+          <!-- Payment Method -->
+          <div style="margin-top: 25px;">
+            <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 12px;">
+              <i class="fas fa-credit-card" style="color:var(--primary-color);"></i> 2. طريقة الدفع
+            </h3>
+            
+            <div style="border: 2px solid var(--primary-color); background: #fdf2f4; padding: 15px; border-radius: 8px; display:flex; align-items:center; gap:12px;">
+              <input type="radio" name="payment_method" value="cod" id="payment-cod" checked style="accent-color: var(--primary-color); width:18px; height:18px;">
+              <label for="payment-cod" style="font-weight:700; cursor:pointer; flex:1;">
+                <div><i class="fas fa-money-bill-wave" style="color:green;"></i> الدفع عند الاستلام (Cash on Delivery)</div>
+                <small style="color:var(--text-muted); font-weight:normal;">ادفع نقداً لمندوب الشحن عند وصول الطلب وفحصه</small>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit-order" class="btn-checkout" style="margin-top: 25px; font-size: 16px; padding: 14px;">
+            <i class="fas fa-check-circle"></i> تأكيد الطلب وإرسال الشحنة
+          </button>
+        </form>
+      </div>
+
+      <!-- Right: Order Summary & Dynamic Cost Breakdown -->
+      <div>
+        <div class="checkout-card">
+          <h3 style="font-size: 18px; font-weight: 800; margin-bottom: 15px; border-bottom: 1.5px solid var(--border-color); padding-bottom: 10px;">
+            <i class="fas fa-receipt" style="color:var(--primary-color);"></i> ملخص الطلب
+          </h3>
+
+          <div id="checkout-items-list" style="margin-bottom: 20px;">
+            <!-- Rendered via JS -->
+          </div>
+
+          <div class="shipping-summary-box">
+            <div class="summary-line">
+              <span>إجمالي قيمة المكونات:</span>
+              <strong id="summary-subtotal">0.00 ج.م</strong>
+            </div>
+
+            <div class="summary-line">
+              <span>تكلفة الشحن والتوصيل:</span>
+              <strong id="summary-shipping" style="color:#e11d48;">يرجى اختيار المحافظة</strong>
+            </div>
+
+            <div class="summary-line total">
+              <span>الإجمالي النهائي المطلوب:</span>
+              <strong class="price" id="summary-grand-total">0.00 ج.م</strong>
+            </div>
+          </div>
+
+          <div style="background:#f1f5f9; padding:12px; border-radius:6px; font-size:12px; color:#475569; display:flex; gap:8px; align-items:flex-start;">
+            <i class="fas fa-info-circle" style="color:#3b82f6; margin-top:2px;"></i>
+            <div>يتم تجهيز المكونات وفحصها بعناية قبل الشحن. ستصلك رسالة تأكيد فور إرسال الطلب.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>
